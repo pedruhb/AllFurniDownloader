@@ -88,7 +88,7 @@ namespace ClothesUpdater
 				{
 					client.Headers.Add("user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36 OPR/76.0.4017.227");
 					_main.SendLog($"Downloading {classname.Split("*")[0]}.swf");
-					client(swf_url.Replace("%class%", classname.Split("*")[0]), $"downloads/swf/{classname.Split("*")[0]}.swf");
+					client.DownloadFile(swf_url.Replace("%class%", classname.Split("*")[0]), $"downloads/swf/{classname.Split("*")[0]}.swf");
 				}
 				catch
 				{

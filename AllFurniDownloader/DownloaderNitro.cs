@@ -23,7 +23,7 @@ namespace ClothesUpdater
 		{
 
 			_main.SendLog("Starting Download...");
-
+			
 			if (!Directory.Exists("downloads"))
 			{
 				_main.SendLog("Creating \"downloads\" folder...");
