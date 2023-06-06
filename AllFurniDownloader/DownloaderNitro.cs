@@ -66,11 +66,14 @@ namespace ClothesUpdater
 			string furnidataUrl = Convert.ToString(configurationParsed["furnidata.url"]).Replace("${gamedata.url}", gamedataUrl);
 			iconUrl = Convert.ToString(configurationParsed["furni.asset.icon.url"]).Replace("${asset.url}", assetUrl);
 
-			try
+			if (furnidataUrl.StartsWith("//"))
+				furnidataUrl = "http:"+furnidataUrl;
+
+            try
 			{
 				using (var client = new WebClient())
 				{
-					_main.SendLog("Downloading FurnitureData.json...");
+					_main.SendLog("Downloading FurnitureData.json from "+ furnidataUrl + "...");
 					client.Headers.Add("user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36 OPR/76.0.4017.227");
 					furnituredata = await client.DownloadStringTaskAsync(furnidataUrl);
 				}
@@ -108,7 +111,8 @@ namespace ClothesUpdater
 					client.Headers.Add("user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36 OPR/76.0.4017.227");
 					_main.SendLog($"Downloading {classname.Split("*")[0]}.nitro");
 					client.DownloadFile(furniUrl.Replace("%libname%", classname.Split("*")[0]), $"downloads/nitro/{classname.Split("*")[0]}.nitro");
-				}
+					Debug.WriteLine(classname.Split("*")[0]);
+                }
 				catch
 				{
 					_main.SendLog($"Erro downloading file {classname.Split("*")[0]}.nitro");
